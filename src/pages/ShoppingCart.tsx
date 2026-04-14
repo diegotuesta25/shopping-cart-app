@@ -8,6 +8,7 @@ export default function ShoppingCart() {
 	const navigate = useNavigate();
 
 	const { state, dispatch } = useCartContext();
+	const quantity = state.items.reduce((sum, i) => sum + i.quantity, 0);
 
 	return (
 		<div className="p-5 flex flex-col gap-15">
@@ -28,7 +29,7 @@ export default function ShoppingCart() {
 					>
 						<ShoppingCartIcon size={30} className="text-gray-400 " />
 						<div className="absolute bg-gray-300 text-black -right-2 -top-2 rounded-full w-5 h-5 text-center text-sm items-center justify-center flex">
-							<p>{state.quantity}</p>
+							<p>{quantity}</p>
 						</div>
 					</button>
 				</div>
@@ -39,7 +40,7 @@ export default function ShoppingCart() {
 						<h1 className="text-2xl font-bold text-white text-start">
 							Cart{" "}
 							<span className="text-lg font-light text-gray-400">
-								({state.quantity} products)
+								({quantity} products)
 							</span>
 						</h1>
 						<button
@@ -53,7 +54,7 @@ export default function ShoppingCart() {
 
 					<div className="flex flex-col gap-5">
 						{state.items.map(i => (
-							<CardInCart cartItem={i} />
+							<CardInCart key={i.product.id} cartItem={i} />
 						))}
 					</div>
 				</div>

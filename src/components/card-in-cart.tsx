@@ -9,7 +9,7 @@ type CardInCartProps = {
 };
 
 export default function CardInCart({ cartItem }: CardInCartProps) {
-	const { state, dispatch } = useCartContext();
+	const { dispatch } = useCartContext();
 
 	return (
 		<div className="flex items-center h-24">

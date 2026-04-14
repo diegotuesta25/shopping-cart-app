@@ -9,6 +9,8 @@ export default function Home() {
 
 	const { state } = useCartContext();
 
+	const quantity = state.items.reduce((sum, i) => sum + i.quantity, 0);
+
 	return (
 		<div className="p-5 flex flex-col gap-15">
 			<div className="relative flex flex-row justify-center items-center border-b-2 pb-5">
@@ -20,7 +22,7 @@ export default function Home() {
 					>
 						<ShoppingCartIcon size={30} className="text-gray-400 " />
 						<div className="absolute bg-gray-300 text-black -right-2 -top-2 rounded-full w-5 h-5 text-center text-sm items-center justify-center flex">
-							<p>{state.quantity}</p>
+							<p>{quantity}</p>
 						</div>
 					</button>
 				</div>

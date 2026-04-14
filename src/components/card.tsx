@@ -1,7 +1,6 @@
 import { ShoppingBasketIcon } from "lucide-react";
 import type { Product } from "../lib/definitions";
 import Price from "./price";
-import { useEffect, useState } from "react";
 import { useCartContext } from "../context/context";
 
 type CardProps = {
@@ -10,15 +9,10 @@ type CardProps = {
 
 export default function Card({ product }: CardProps) {
 	const { state, dispatch } = useCartContext();
-	const [noStock, setNoStock] = useState(false);
 
-	useEffect(() => {
-		const item = state.items.find(i => i.product.id === product.id);
+	const cartItem = state.items.find(i => i.product.id === product.id);
 
-		const isOut = item ? item.quantity >= product.stock : false;
-
-		setNoStock(isOut);
-	}, [state.items, product.id, product.stock]);
+	const noStock = cartItem ? cartItem.quantity >= product.stock : false;
 
 	return (
 		<div className="flex flex-col bg-white justify-between rounded-2xl">

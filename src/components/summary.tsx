@@ -8,6 +8,12 @@ export default function Summary() {
 	const [discount, setDiscount] = useState(0);
 	const [isValid, setIsValid] = useState(true);
 
+	const quantity = state.items.reduce((sum, i) => sum + i.quantity, 0);
+	const subTotal = state.items.reduce(
+		(sum, i) => sum + i.product.price * i.quantity,
+		0,
+	);
+
 	const handlePromoCode = () => {
 		if (isValidPromo(promoCode)) {
 			setDiscount(getPromo(promoCode).discount);
@@ -24,37 +30,30 @@ export default function Summary() {
 				<div className="flex flex-col gap-2">
 					<div className="flex justify-between">
 						<p className="text-gray-400">Total items</p>
-						<p className="font-semibold text-white">{state.quantity} Items</p>
+						<p className="font-semibold text-white">{quantity} Items</p>
 					</div>
 					<div className="flex justify-between">
 						<p className="text-gray-400">Sub total</p>
-						<p className="font-semibold text-white">
-							${state.subTotal.toFixed(2)}
-						</p>
+						<p className="font-semibold text-white">${subTotal.toFixed(2)}</p>
 					</div>
 					<div className="border-b border-dashed bg-gray-300" />
 					<div className="flex justify-between">
 						<p className="text-gray-400">Taxes</p>
 						<p className="font-semibold text-red-400">
-							+${(state.subTotal * 0.18).toFixed(2)}
+							+${(subTotal * 0.18).toFixed(2)}
 						</p>
 					</div>
 					<div className="flex justify-between">
 						<p className="text-gray-400">Discount</p>
 						<p className="font-semibold text-green-400">
-							-${(state.subTotal * discount).toFixed(2)}
+							-${(subTotal * discount).toFixed(2)}
 						</p>
 					</div>
 					<div className="border-b border-dashed bg-gray-300" />
 					<div className="flex justify-between items-center">
 						<p className="text-gray-400 font-semibold">Final payment</p>
 						<p className="font-semibold text-white text-lg">
-							$
-							{(
-								state.subTotal +
-								state.subTotal * 0.18 -
-								state.subTotal * discount
-							).toFixed(2)}
+							${(subTotal + subTotal * 0.18 - subTotal * discount).toFixed(2)}
 						</p>
 					</div>
 				</div>
